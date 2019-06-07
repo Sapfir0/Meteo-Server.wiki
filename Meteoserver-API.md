@@ -1,17 +1,43 @@
 
 ## Параметры запроса
 
-На 07.06.19 запись в бд происходит по таким параметрам:
-
+Запись в бд происходит по таким параметрам:
 
     {
-        temperatureInHome
-        humidityInHome
-        temperature
-        humidity
-        pressure
-        weatherDescription
+        temperatureInHome: double
+        humidityInHome: double
+        temperature: double
+        humidity: double
+        pressure: double
+        rusWeatherDescription: string
+        engWeatherDescription: string
+        sansity: double
+        sansityQuality: double
+        weatherId: integer 
+        windSpeed: integer 
+        windDeg: integer 
+        icon: string
     }
+
+Учтем в дальнейшем сокращение:
+`openweathermap.org/api = owm`
+
+| Название параметра    | Тип данных    | Обязательный | Комментарий
+| --------------------- |:-------------:| ---:|:--------------- 
+| temperatureInHome     | double        | YES | Температура с dht11
+| humidityInHome        | double        | YES | Влажность с dht11
+| temperature           | double        | YES | Температура с owm
+| humidity              | double        | YES | Влажность c owm
+| pressure              | double        | YES | Давление c owm
+| rusWeatherDescription | string        | NO  | Описание погоды(необходим urlencoded)
+| engWeatherDescription | string        | NO  | Аналогично, но без urlencoded
+| sansity               | double        | YES | Освещенность, пока берется странно, покупаю модуль освещенности
+| sansityQuality        | integer       | NO  | Качество освещнности
+| weatherId             | integer       | YES | 
+| windSpeed             | integer       | YES | вжжж
+| windDeg               | integer       | YES | вжжж
+| icon                  | string        | YES | С помощью этого параметра ставим картинку погоды
+
 
 Кидается POST запросом в строке урла(омагад) на роут:
 
