@@ -1,23 +1,9 @@
 
+# `/arduinoData` POST 
+
+
 ## Параметры запроса
 
-Запись в бд происходит по таким параметрам:
-
-    {
-        temperatureInHome: double
-        humidityInHome: double
-        temperature: double
-        humidity: double
-        pressure: double
-        rusWeatherDescription: string
-        engWeatherDescription: string
-        sansity: double
-        sansityQuality: double
-        weatherId: integer 
-        windSpeed: integer 
-        windDeg: integer 
-        icon: string
-    }
 
 Учтем в дальнейшем сокращение:
 `openweathermap.org/api = owm`
@@ -39,17 +25,24 @@
 | icon                  | string        | YES | С помощью этого параметра ставим картинку погоды
 
 
-Кидается POST запросом в строке урла(омагад) на роут:
-
-    /arduinoData
+Кидается POST запросом в строке урла(омагад) на указанный роут.
+    
 
 ## Пример параметров запроса
 
 
     temperatureInHome=29.30&humidityInHome=39.00&temperature=21.47&humidity=49.00&pressure=766.92&weatherDescription=clear+sky
 
+#### При успешном запросе, вернется "успешно".
+
+### Примечание
+Хотелось бы подчекнуть что при добавлении записи, удаляются записи старее, чем N часов(в данный момент 12).
+
+# `/arduinoData` GET
+
+Вернет __последнюю__ запись, сделанную метеостанцией, объектом.
 
 
-Т.е. в итоге получается подобный запрос:
+# `/chartsValues` GET
 
-    https://meteo-server.herokuapp.com/arduinoData?temperatureInHome=29.4&humidityInHome=40&temperature=40&humidity=55&pressure=780&weatherDescription=clear+sky
+Вернутся значения для построения графиков. На данный момент это значения дат, и значения, полученные с DHT11.
