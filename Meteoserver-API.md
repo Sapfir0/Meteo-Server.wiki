@@ -1,4 +1,3 @@
-# Meteostation API
 
 ## `/meteostationData` POST 
 
@@ -44,7 +43,6 @@
 Вернет __последнюю__ запись, сделанную метеостанцией, объектом.
 
 
-# Graphics API
 
 ## `/chartsValues` GET
 
