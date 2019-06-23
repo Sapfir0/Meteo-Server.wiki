@@ -15,13 +15,14 @@
 | temperature           | double        | YES | Температура с owm
 | humidity              | double        | YES | Влажность c owm
 | pressure              | double        | YES | Давление c owm
-| rusWeatherDescription | string        | NO  | Описание погоды(необходим urlencoded)
-| engWeatherDescription | string        | NO  | Аналогично, но без urlencoded
+| engWeatherDescription | string        | NO  | Описание погоды с owm
 | sansity               | double        | YES | Освещенность, пока берется странно, покупаю модуль освещенности
 | sansityQuality        | integer       | NO  | Качество освещнности
 | weatherId             | integer       | YES | 
 | windSpeed             | integer       | YES | вжжж
 | windDeg               | integer       | YES | вжжж
+| sunriseTime           | long          | NO  | Unix Timestamp
+| sunsetTime            | long          | NO  | Unix Timestamp
 | icon                  | string        | YES | С помощью этого параметра ставим картинку погоды
 | meteostationId        | integer       | YES | Определяем с какой станции прилетела информация
 
